@@ -1,101 +1,147 @@
 <!DOCTYPE html>
 <html lang="en">
 
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Git-finder</title>
-        <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-        <link rel="stylesheet" href="style.css">
-    </head>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Gitfinder: search any GitHub username and see the profile, stats and top repositories.">
+    <meta name="theme-color" content="#0a0f1c">
+    <title>Gitfinder – GitHub profile search</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🔎%3C/text%3E%3C/svg%3E">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
 
-    <body>
-        <div class="bg-overlay" id="bgOverlay"></div>
+<body>
+    <div class="bg-overlay" id="bgOverlay" aria-hidden="true"></div>
 
-        <div class="container">
-            <header class="header">
-                <h1 class="logo">Gitfinder</h1>
-            </header>
+    <main class="container">
+        <header class="header">
+            <h1 class="logo">Gitfinder</h1>
+            <p class="tagline">Type a GitHub username. Press <kbd>/</kbd> to jump to the search box.</p>
+        </header>
 
-            <div class="search-container">
-                <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
-                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="11" cy="11" r="8"></circle>
-                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                </svg>
-                <input type="text" id="userInput" placeholder="GitHub-username..">
-                <span class="error-msg" id="errorMsg">No results</span>
-                <button class="search-btn" id="searchBtn">Search</button>
-            </div>
+        <form class="search-container" id="searchForm" role="search" autocomplete="off">
+            <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <label class="visually-hidden" for="userInput">GitHub username</label>
+            <input type="text" id="userInput" name="username" placeholder="Search GitHub username…" maxlength="39"
+                spellcheck="false" autocapitalize="off">
+            <button class="search-btn" id="searchBtn" type="submit">Search</button>
+        </form>
 
-            <div class="loader" id="loader">
-                <div class="spinner"></div>
-            </div>
-
-            <div class="profile-card" id="profileCard">
-                <div class="profile-header">
-                    <img src="" alt="Avatar" class="avatar" id="avatar">
-                    <div class="profile-info">
-                        <div class="info-top">
-                            <h2 class="name" id="name">Name</h2>
-                            <span class="joined-date" id="date">Joined Date</span>
-                        </div>
-                        
-                        <a href="#" target="_blank" class="username" id="username">@username</a>
-                    </div>
-                </div>
-
-                <p class="bio" id="bio">Bio goes here...</p>
-
-                <div class="stats-container">
-                    <div class="stat-item">
-                        <span class="stat-title">Repos</span>
-                        <span class="stat-value" id="repos">0</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-title">Followers</span>
-                        <span class="stat-value" id="followers">0</span>
-                    </div>
-                    <div class="stat-item">
-                        <span class="stat-title">Following</span>
-                        <span class="stat-value" id="following">0</span>
-                    </div>
-                </div>
-
-                <div class="links-container">
-                    <div class="link-item" id="locationItem">
-                        <svg viewBox="0 0 24 24">
-                            <path
-                                d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
-                        </svg>
-                        <span id="location">Not Available</span>
-                    </div>
-                    <div class="link-item" id="blogItem">
-                        <svg viewBox="0 0 24 24">
-                            <path
-                                d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" />
-                        </svg>
-                        <a href="#" target="_blank" id="blog">Not Available</a>
-                    </div>
-                    <div class="link-item" id="linkedinItem">
-                        <svg viewBox="0 0 24 24" fill="currentColor">
-                            <path
-                                d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
-                        </svg>
-                        <a href="#" target="_blank" id="linkedin">Not Available</a>
-                    </div>
-                    <div class="link-item" id="companyItem">
-                        <svg viewBox="0 0 24 24">
-                            <path
-                                d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z" />
-                        </svg>
-                        <span id="company">Not Available</span>
-                    </div>
-                </div>
-            </div>
+        <div class="recent" id="recent" hidden>
+            <span class="recent-label">Recent</span>
+            <div class="recent-list" id="recentList"></div>
+            <button class="recent-clear" id="recentClear" type="button">Clear</button>
         </div>
 
-        <script src="script.js"></script>
-    </body>
+        <p class="status" id="status" role="alert" hidden></p>
+
+        <div class="loader" id="loader" role="status" aria-label="Loading profile" hidden>
+            <div class="spinner"></div>
+        </div>
+
+        <article class="profile-card" id="profileCard" hidden>
+            <div class="profile-header">
+                <img src="" alt="" class="avatar" id="avatar" width="110" height="110">
+                <div class="profile-info">
+                    <div class="info-top">
+                        <h2 class="name" id="name">Name</h2>
+                        <span class="joined-date" id="date">Joined</span>
+                    </div>
+                    <div class="handle-row">
+                        <a href="#" target="_blank" rel="noopener noreferrer" class="username" id="username">@username</a>
+                        <button class="copy-btn" id="copyBtn" type="button">Copy link</button>
+                    </div>
+                </div>
+            </div>
+
+            <p class="bio" id="bio">Bio goes here…</p>
+
+            <dl class="stats-container">
+                <div class="stat-item">
+                    <dt class="stat-title">Repos</dt>
+                    <dd class="stat-value" id="repos">0</dd>
+                </div>
+                <div class="stat-item">
+                    <dt class="stat-title">Followers</dt>
+                    <dd class="stat-value" id="followers">0</dd>
+                </div>
+                <div class="stat-item">
+                    <dt class="stat-title">Following</dt>
+                    <dd class="stat-value" id="following">0</dd>
+                </div>
+                <div class="stat-item">
+                    <dt class="stat-title">Gists</dt>
+                    <dd class="stat-value" id="gists">0</dd>
+                </div>
+            </dl>
+
+            <div class="links-container">
+                <div class="link-item" id="locationItem">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
+                    </svg>
+                    <span id="location">Not available</span>
+                </div>
+                <div class="link-item" id="blogItem">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z" />
+                    </svg>
+                    <a href="#" target="_blank" rel="noopener noreferrer" id="blog">Not available</a>
+                </div>
+                <div class="link-item" id="twitterItem">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                    </svg>
+                    <a href="#" target="_blank" rel="noopener noreferrer" id="twitter">Not available</a>
+                </div>
+                <div class="link-item" id="companyItem">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z" />
+                    </svg>
+                    <span id="company">Not available</span>
+                </div>
+                <div class="link-item" id="linkedinItem">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                    </svg>
+                    <a href="#" target="_blank" rel="noopener noreferrer" id="linkedin">Not available</a>
+                </div>
+                <div class="link-item" id="emailItem">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                            d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" />
+                    </svg>
+                    <a href="#" id="email">Not available</a>
+                </div>
+            </div>
+
+            <section class="repos-section" id="reposSection" aria-labelledby="reposTitle">
+                <h3 class="repos-title" id="reposTitle">Top repositories</h3>
+                <ul class="repos-grid" id="reposGrid"></ul>
+            </section>
+        </article>
+
+        <footer class="footer">
+            <p>Built with vanilla JavaScript and the <a href="https://docs.github.com/en/rest" target="_blank"
+                    rel="noopener noreferrer">GitHub REST API</a>.</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
 
 </html>
