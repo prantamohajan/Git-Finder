@@ -2,7 +2,7 @@
 
 A fast, responsive GitHub profile search built with vanilla HTML, CSS and JavaScript. Type any GitHub username and get the profile, stats, links and top repositories in one card.
 
-**Live demo:** _add your GitHub Pages link here_
+**Live demo:** [git-finder-pmpranta.vercel.app](https://git-finder-pmpranta.vercel.app/)
 
 ## Features
 
